@@ -1,6 +1,6 @@
 {
   "name": "nitro-ui-admob",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Google Mobile Ads (AdMob) for NitroUI apps: banner, interstitial, rewarded, rewarded interstitial and app open ads.",
   "type": "module",
   "module": "./src/index.ts",

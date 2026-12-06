@@ -4,6 +4,8 @@ All notable changes to `nitro-ui-admob` are documented here. The format follows 
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-06
+
 ### Added
 
 - Banner (`<BannerAd>`), interstitial, rewarded, rewarded interstitial and app open ads on the Google Mobile Ads SDK 13 (iOS) and GMA Next-Gen SDK 1.7 (Android).
@@ -11,4 +13,5 @@ All notable changes to `nitro-ui-admob` are documented here. The format follows 
 - Ad expiry (`expiresAt`), `AdPreloader` and `startAppOpenAds`.
 - `onAdPaid` revenue events and server-side verification options for rewarded ads.
 
-[Unreleased]: https://github.com/nhonn/nitro-ui-admob/commits/main
+[Unreleased]: https://github.com/nhonn/nitro-ui-admob/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/nhonn/nitro-ui-admob/releases/tag/v0.1.0
