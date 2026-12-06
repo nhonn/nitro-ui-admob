@@ -39,6 +39,20 @@ bun run test:android --device <adb-serial>
 
 CI builds the example and runs the harness tests on an iOS simulator and an Android emulator. Name tests that only apply to one platform `*.ios.harness.ts` or `*.android.harness.ts`.
 
+## Documentation site
+
+The [documentation site](https://nitro-ui-admob.otterspark.xyz) lives in `website/`, outside the Bun workspace, with its own dependencies:
+
+```sh
+cd website
+bun install
+bun run start        # dev server at http://localhost:3000
+bun run build        # production build; fails on broken links
+bun run deploy       # build, then upload build/ to Cloudflare Workers (maintainers)
+```
+
+Update the matching docs page when you change public API or behaviour.
+
 ## Pull requests
 
 - Keep the Swift and Kotlin implementations in step. If a behaviour differs between platforms, document it in the package README.
