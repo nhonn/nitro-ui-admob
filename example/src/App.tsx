@@ -17,6 +17,7 @@ import {
   useSafeAreaInsets,
 } from 'nitro-ui-renderer'
 
+import { adUnitId } from './adUnits'
 import { Button } from './Button'
 
 function errorMessage(error: unknown) {
@@ -29,10 +30,10 @@ export function App() {
   const textColor = colorScheme === 'dark' ? 'white' : 'black'
   const [status, setStatus] = useState('Starting the Google Mobile Ads SDK...')
   const [interstitials] = useState(
-    () => new AdPreloader(() => InterstitialAd.load(Admob.testAdUnitId('interstitial'))),
+    () => new AdPreloader(() => InterstitialAd.load(adUnitId('interstitial'))),
   )
   const [rewardedAds] = useState(
-    () => new AdPreloader(() => RewardedAd.load(Admob.testAdUnitId('rewarded'))),
+    () => new AdPreloader(() => RewardedAd.load(adUnitId('rewarded'))),
   )
 
   useEffect(() => {
@@ -44,7 +45,7 @@ export function App() {
     interstitials.start()
     rewardedAds.start()
     const stopAppOpenAds = startAppOpenAds({
-      adUnitId: Admob.testAdUnitId('appOpen'),
+      adUnitId: adUnitId('appOpen'),
       onWillShow: (ad) => {
         ad.onAdDismissed = () => setStatus('App open ad dismissed.')
       },
@@ -85,7 +86,7 @@ export function App() {
 
   const showRewardedInterstitial = useCallback(() => {
     setStatus('Loading rewarded interstitial...')
-    RewardedInterstitialAd.load(Admob.testAdUnitId('rewardedInterstitial'), {
+    RewardedInterstitialAd.load(adUnitId('rewardedInterstitial'), {
       keywords: ['games'],
     }).then(
       (ad) => {
@@ -117,12 +118,12 @@ export function App() {
         <Button title="Show rewarded" onPress={showRewarded} />
         <Button title="Show rewarded interstitial" onPress={showRewardedInterstitial} />
         <BannerAd
-          adUnitId={Admob.testAdUnitId('banner')}
+          adUnitId={adUnitId('banner')}
           layout={{ marginTop: 24 }}
           onAdFailedToLoad={(error) => setStatus(error.message)}
         />
         <BannerAd
-          adUnitId={Admob.testAdUnitId('banner')}
+          adUnitId={adUnitId('banner')}
           size="mediumRectangle"
           layout={{ marginTop: 24 }}
         />
