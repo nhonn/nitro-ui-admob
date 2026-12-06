@@ -1,0 +1,12 @@
+// NitroUI applies this script to its runtime library, which compiles this module's Kotlin sources.
+dependencies {
+  implementation 'com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.7.0'
+  // ProcessLifecycleOwner reports app foreground transitions for app open ads.
+  implementation 'androidx.lifecycle:lifecycle-process:2.8.7'
+}
+
+// The ads SDK depends on org.chromium.net:cronet:500.1.0, which pins cronet-common and cronet-shared to 500.1.0 and
+// duplicates every class of NitroUI's org.chromium.net:cronet-embedded. Keep the Cronet that matches the pinned libraries.
+configurations.configureEach {
+  exclude group: 'org.chromium.net', module: 'cronet-embedded'
+}

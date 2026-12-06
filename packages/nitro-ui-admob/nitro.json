@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "environment": "bare",
+  "cxxNamespace": ["nitroadmob"],
+  "apple": {
+    "moduleName": "NitroAdmob"
+  },
+  "android": {
+    "namespace": ["nitroadmob"],
+    "cxxLibName": "NitroAdmob"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}
