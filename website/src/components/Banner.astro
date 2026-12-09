@@ -1,0 +1,25 @@
+---
+// Site-wide release announcement (replaces Starlight's per-page `banner` frontmatter).
+---
+
+<div class="sl-banner" data-pagefind-ignore>
+  nitro-ui-admob 0.1.0 is out. <a href="/docs/resources/changelog">Read the changelog</a>
+</div>
+
+<style>
+  .sl-banner {
+    padding: 0.625rem var(--sl-nav-pad-x);
+    background-color: var(--ds-primary);
+    color: var(--ds-on-primary);
+    font-size: var(--sl-text-sm);
+    font-weight: 500;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .sl-banner a {
+    margin-left: 0.5rem;
+    color: var(--ds-on-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

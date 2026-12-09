@@ -1,0 +1,325 @@
+/*
+ * MiniMax design language: stark white canvas, near-black pills, DM Sans everywhere,
+ * vibrant brand colors reserved for product cards. To switch design systems, remap the --ds-* tokens.
+ */
+
+:root {
+  --ds-primary: #0a0a0a;
+  --ds-on-primary: #ffffff;
+  --ds-charcoal: #222222;
+  --ds-steel: #5f5f5f;
+  --ds-stone: #8e8e93;
+  --ds-canvas: #ffffff;
+  --ds-surface: #f7f8fa;
+  --ds-hairline: #e5e7eb;
+  --ds-hairline-soft: #eaecf0;
+  --ds-coral: #ff5530;
+  --ds-magenta: #ea5ec1;
+  --ds-blue: #1456f0;
+  --ds-blue-deep: #1d4ed8;
+  --ds-blue-200: #bfdbfe;
+  --ds-success-text: #1ba673;
+  --ds-error: #d45656;
+
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 12px;
+  --ds-radius-xl: 16px;
+  --ds-radius-xxxl: 24px;
+  --ds-radius-hero: 32px;
+  --ds-radius-full: 9999px;
+
+  --sl-font: 'DM Sans Variable', 'DM Sans', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --sl-font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  --sl-sidebar-width: 17rem;
+  --sl-nav-height: 4rem;
+}
+
+/* Dark theme: Starlight's default dark grays, with a blue accent. */
+:root {
+  --sl-color-accent-low: #131e4f;
+  --sl-color-accent: #3d6ef5;
+  --sl-color-accent-high: #bfdbfe;
+}
+
+/* Light theme: the MiniMax palette. */
+:root[data-theme='light'] {
+  --sl-color-accent-low: #dbe6fe;
+  --sl-color-accent: var(--ds-blue-deep);
+  --sl-color-accent-high: #17437d;
+  --sl-color-white: var(--ds-primary);
+  --sl-color-gray-1: var(--ds-charcoal);
+  --sl-color-gray-2: #45515e;
+  --sl-color-gray-3: var(--ds-steel);
+  --sl-color-gray-4: var(--ds-stone);
+  --sl-color-gray-5: var(--ds-hairline);
+  --sl-color-gray-6: var(--ds-surface);
+  --sl-color-gray-7: #fbfbfc;
+  --sl-color-black: var(--ds-canvas);
+  --sl-color-hairline: var(--ds-hairline-soft);
+  --sl-color-hairline-light: var(--ds-hairline-soft);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+:root[data-theme='light'] ::selection {
+  background: var(--ds-blue-200);
+  color: var(--ds-primary);
+}
+
+/* Sidebar groups render as small uppercase section labels, as before. */
+.top-level > li > details > summary .group-label .large {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--sl-color-gray-4);
+}
+
+.top-level a {
+  border-radius: 6px;
+}
+
+/* Headings */
+.sl-markdown-content h2 {
+  letter-spacing: -0.4px;
+}
+
+h1#_top {
+  letter-spacing: -1px;
+}
+
+/* Tables: flat data-table chrome */
+.sl-markdown-content table {
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: var(--ds-radius-md);
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--sl-text-sm);
+}
+
+.sl-markdown-content :is(th, td) {
+  border: none;
+  border-bottom: 1px solid var(--sl-color-hairline);
+}
+
+.sl-markdown-content tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.sl-markdown-content td:first-child code {
+  white-space: nowrap;
+}
+
+/* Asides: quiet cards */
+.starlight-aside {
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: var(--ds-radius-lg);
+}
+
+/* ---------- Home page ---------- */
+
+[data-has-hero] .hero h1 {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 600;
+  letter-spacing: -2px;
+  line-height: 1.1;
+}
+
+[data-has-hero] .hero .action {
+  border-radius: var(--ds-radius-full);
+}
+
+.home-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: var(--sl-text-sm);
+  font-weight: 500;
+  color: var(--sl-color-gray-3);
+}
+
+.sl-markdown-content .home-products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+.sl-markdown-content .home-product {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 22rem;
+  padding: 2rem;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--ds-radius-hero);
+  color: var(--ds-on-primary);
+  text-decoration: none;
+  isolation: isolate;
+  transition: transform 200ms ease;
+}
+
+.sl-markdown-content .home-product:hover {
+  transform: translateY(-4px);
+}
+
+.home-product::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.home-product.coral {
+  background: var(--ds-coral);
+}
+
+.home-product.coral::before {
+  background:
+    radial-gradient(circle at 85% 110%, rgba(255, 196, 120, 0.85), transparent 55%),
+    radial-gradient(circle at 0% 0%, rgba(214, 40, 40, 0.55), transparent 60%);
+}
+
+.home-product.blue {
+  background: var(--ds-blue);
+}
+
+.home-product.blue::before {
+  background:
+    radial-gradient(circle at 90% 105%, rgba(61, 174, 255, 0.95), transparent 55%),
+    radial-gradient(circle at 0% 0%, rgba(23, 67, 125, 0.6), transparent 60%);
+}
+
+.home-product.magenta {
+  background: var(--ds-magenta);
+}
+
+.home-product.magenta::before {
+  background:
+    radial-gradient(circle at 90% 110%, rgba(168, 85, 247, 0.9), transparent 58%),
+    radial-gradient(circle at 0% 0%, rgba(255, 140, 200, 0.6), transparent 55%);
+}
+
+.home-product.dark {
+  background: var(--ds-primary);
+}
+
+.home-product.dark::before {
+  background:
+    radial-gradient(circle at 100% 100%, rgba(168, 85, 247, 0.55), transparent 50%),
+    radial-gradient(circle at 70% 120%, rgba(20, 86, 240, 0.55), transparent 55%);
+}
+
+.home-eyebrow {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: var(--ds-radius-full);
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.sl-markdown-content .home-product-title {
+  margin-top: 1.5rem;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.8px;
+  color: var(--ds-on-primary);
+}
+
+.home-product-tagline {
+  margin-top: 0.75rem;
+  font-size: var(--sl-text-sm);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.home-mark {
+  margin-top: auto;
+  padding-top: 2rem;
+  font-size: 2.75rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -1.5px;
+}
+
+.home-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  border-block: 1px solid var(--sl-color-gray-5);
+}
+
+.home-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 2rem 1.5rem;
+}
+
+.home-stats strong {
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  color: var(--sl-color-white);
+}
+
+.home-stats span {
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-3);
+}
+
+.home-promo {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(2rem, 5vw, 4rem);
+  overflow: hidden;
+  border-radius: var(--ds-radius-hero);
+  background: var(--ds-coral);
+  color: var(--ds-on-primary);
+  isolation: isolate;
+}
+
+.home-promo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle at 100% 0%, rgba(255, 196, 120, 0.7), transparent 50%);
+}
+
+.sl-markdown-content .home-promo-title {
+  font-size: clamp(1.875rem, 4vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  color: var(--ds-on-primary);
+}
+
+.sl-markdown-content .home-promo p {
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.sl-markdown-content .home-promo-link {
+  margin: 0;
+  padding: 0.7rem 1.5rem;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-canvas);
+  color: var(--ds-primary);
+  font-size: var(--sl-text-sm);
+  font-weight: 600;
+  text-decoration: none;
+}

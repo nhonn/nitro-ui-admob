@@ -1,0 +1,8 @@
+---
+// Renders packages/nitro-ui-admob/CHANGELOG.md without its own H1: the page title is the heading.
+import { compiledContent } from '../../../packages/nitro-ui-admob/CHANGELOG.md'
+
+const html = (await compiledContent()).replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>/, '')
+---
+
+<Fragment set:html={html} />

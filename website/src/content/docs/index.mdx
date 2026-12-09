@@ -1,0 +1,202 @@
+---
+title: AdMob for NitroUI apps
+description: Google Mobile Ads (AdMob) for NitroUI apps, banner, interstitial, rewarded, rewarded interstitial and app open ads.
+template: splash
+editUrl: false
+tableOfContents: false
+hero:
+  tagline: Banner, interstitial, rewarded, rewarded interstitial and app open ads on the Google Mobile Ads SDK 13 (iOS) and the GMA Next-Gen SDK (Android), with typed Swift and Kotlin implementations.
+  actions:
+    - text: Get started
+      link: /docs/getting-started/quick-start
+      icon: right-arrow
+    - text: API reference
+      link: /docs/api/admob
+      variant: minimal
+---
+
+import { Badge, CardGrid, LinkCard, TabItem, Tabs } from '@astrojs/starlight/components'
+
+<div class="home-meta">
+  <Badge text="0.1.0" variant="caution" size="medium" /> Nitro 1.0 · iOS and Android
+</div>
+
+```sh
+bun add nitro-ui-admob
+```
+
+## Every AdMob format
+
+One package for the five formats, plus the helpers Google recommends around them.
+
+<div class="home-products">
+  <a class="home-product coral" href="/docs/guides/full-screen-ads">
+    <span class="home-eyebrow">InterstitialAd · RewardedAd</span>
+    <strong class="home-product-title">Full-screen ads</strong>
+    <span class="home-product-tagline">
+      Load, show once, get typed events. Each ad expires one hour after loading.
+    </span>
+    <span class="home-mark">1 h</span>
+  </a>
+  <a class="home-product blue" href="/docs/guides/banner-ads">
+    <span class="home-eyebrow">&lt;BannerAd&gt;</span>
+    <strong class="home-product-title">Banner ads</strong>
+    <span class="home-product-tagline">
+      A NitroUI view that sizes itself: adaptive to its width, or one of five fixed sizes.
+    </span>
+    <span class="home-mark">6 sizes</span>
+  </a>
+  <a class="home-product magenta" href="/docs/guides/app-open-ads">
+    <span class="home-eyebrow">startAppOpenAds</span>
+    <strong class="home-product-title">App open ads</strong>
+    <span class="home-product-tagline">
+      Shown on each return from the background, never on a cold start.
+    </span>
+    <span class="home-mark">4 h</span>
+  </a>
+  <a class="home-product dark" href="/docs/guides/preloading">
+    <span class="home-eyebrow">AdPreloader</span>
+    <strong class="home-product-title">Always ready</strong>
+    <span class="home-product-tagline">
+      Keeps one ad loaded, replaces it before it expires, retries with backoff.
+    </span>
+    <span class="home-mark">5 s → 5 min</span>
+  </a>
+</div>
+
+## Built for production
+
+The details around the ads, handled in Swift and Kotlin and typed in TypeScript.
+
+<CardGrid>
+  <LinkCard
+    title="Request configuration"
+    description="Test devices, max content rating, child and teen treatment, non-personalized ads."
+    href="/docs/guides/request-configuration"
+  />
+  <LinkCard
+    title="Rewards and SSV"
+    description="Reward callbacks and server-side verification options for both rewarded formats."
+    href="/docs/guides/rewarded-ads"
+  />
+  <LinkCard
+    title="Revenue events"
+    description="onAdPaid reports value in micros, currency code and precision for every format."
+    href="/docs/guides/revenue"
+  />
+  <LinkCard
+    title="Expiry built in"
+    description="expiresAt on every full-screen ad; show() throws once an ad is stale or used."
+    href="/docs/guides/full-screen-ads"
+  />
+  <LinkCard
+    title="Typed errors"
+    description="AdmobError carries the SDK code and message, from load, show and banner events."
+    href="/docs/guides/errors"
+  />
+  <LinkCard
+    title="No leaked callbacks"
+    description="Callbacks are cleared after dismissal, so closures that capture the ad are freed."
+    href="/docs/api/interstitial-ad"
+  />
+  <LinkCard
+    title="App ID stays native"
+    description="The SDK reads your AdMob app ID from Info.plist and AndroidManifest.xml."
+    href="/docs/getting-started/native-setup"
+  />
+  <LinkCard
+    title="Google test units"
+    description="Admob.testAdUnitId returns the sample ad unit for each format and platform."
+    href="/docs/api/admob"
+  />
+</CardGrid>
+
+## A small, typed API
+
+Static loaders return native ad objects. Assign callbacks, call show() once, and let the helpers handle expiry and retries. [Read the guides](/docs/guides/full-screen-ads).
+
+<Tabs>
+  <TabItem label="Quick start">
+
+```tsx
+import { Admob, BannerAd, InterstitialAd } from 'nitro-ui-admob'
+
+Admob.setRequestConfiguration({ maxAdContentRating: 'teen' })
+
+const ad = await InterstitialAd.load(Admob.testAdUnitId('interstitial'))
+ad.onAdDismissed = () => console.log('dismissed')
+ad.show()
+
+function Footer() {
+  return <BannerAd adUnitId={Admob.testAdUnitId('banner')} />
+}
+```
+
+  </TabItem>
+  <TabItem label="Rewarded">
+
+```tsx
+import { AdPreloader, Admob, RewardedAd } from 'nitro-ui-admob'
+
+const rewarded = new AdPreloader(() => RewardedAd.load(Admob.testAdUnitId('rewarded')))
+rewarded.start()
+
+function onWatchVideo() {
+  const ad = rewarded.take()
+  if (ad === undefined) return
+  ad.setServerSideVerificationOptions({ userId: 'user-42' })
+  ad.onUserEarnedReward = (reward) => grant(reward.amount, reward.type)
+  ad.show()
+}
+```
+
+  </TabItem>
+  <TabItem label="Errors">
+
+```tsx
+try {
+  const ad = await InterstitialAd.load(adUnitId)
+  ad.onAdFailedToShow = (error) => console.warn(error.code, error.message)
+  ad.show() // throws if already shown or expired
+} catch (error) {
+  // load rejects with "<code>: <message>" from the SDK
+  console.warn(error)
+}
+
+;<BannerAd
+  adUnitId={adUnitId}
+  onAdFailedToLoad={(error) => console.warn(error.code, error.message)}
+/>
+```
+
+  </TabItem>
+</Tabs>
+
+<div class="home-stats">
+  <div>
+    <strong>5</strong>
+    <span>Ad formats</span>
+  </div>
+  <div>
+    <strong>6</strong>
+    <span>Banner sizes</span>
+  </div>
+  <div>
+    <strong>8</strong>
+    <span>Banner events</span>
+  </div>
+  <div>
+    <strong>iOS 16+</strong>
+    <span>Swift Package minimum</span>
+  </div>
+</div>
+
+<div class="home-promo">
+  <div>
+    <strong class="home-promo-title">Ship your first ad</strong>
+    <p>Install the package, add your AdMob app ID to the native config, and show a test ad.</p>
+  </div>
+  <a class="home-promo-link" href="/docs/getting-started/installation">
+    Start the setup
+  </a>
+</div>

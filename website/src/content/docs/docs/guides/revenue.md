@@ -1,0 +1,35 @@
+---
+title: Revenue
+description: Report impression-level ad revenue with onAdPaid.
+---
+
+Every format reports the estimated revenue of each impression through `onAdPaid`, with an [`AdmobAdValue`](/docs/api/types#admobadvalue):
+
+| Field          | Description                                                          |
+| -------------- | -------------------------------------------------------------------- |
+| `valueMicros`  | The value in millionths of `currencyCode`. `1_500_000` is 1.5 units. |
+| `currencyCode` | The ISO 4217 currency code, such as `USD`.                           |
+| `precision`    | `unknown`, `estimated`, `publisherProvided` or `precise`.            |
+
+## Full-screen ads
+
+```ts
+const ad = await RewardedAd.load(adUnitId)
+ad.onAdPaid = (value) =>
+  analytics.logAdRevenue({
+    value: value.valueMicros / 1_000_000,
+    currency: value.currencyCode,
+    precision: value.precision,
+  })
+ad.show()
+```
+
+With [`AdPreloader`](/docs/guides/preloading), set `onAdPaid` on the ad `take()` returns. With [`startAppOpenAds`](/docs/guides/app-open-ads), set it in `onWillShow`.
+
+## Banners
+
+```tsx
+<BannerAd adUnitId={adUnitId} onAdPaid={(value) => logRevenue(value)} />
+```
+
+`analytics.logAdRevenue` and `logRevenue` stand for your analytics SDK.

@@ -46,9 +46,10 @@ The [documentation site](https://nitro-ui-admob.otterspark.xyz) lives in `websit
 ```sh
 cd website
 bun install
-bun run start        # dev server at http://localhost:3000
-bun run build        # production build; fails on broken links
-bun run deploy       # build, then upload build/ to Cloudflare Workers (maintainers)
+bun run dev          # dev server at http://localhost:4321
+bun run build        # production build to dist/; fails on broken internal links
+bun run check        # type-check with astro check
+bun run deploy       # build, then upload dist/ to Cloudflare Workers (maintainers)
 ```
 
 Update the matching docs page when you change public API or behaviour.
