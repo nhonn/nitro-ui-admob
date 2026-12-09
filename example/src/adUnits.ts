@@ -11,6 +11,7 @@ const adUnitIds: Record<AdmobFormat, string | undefined> = Platform.select({
     rewarded: env.ADMOB_IOS_REWARDED_ID,
     rewardedInterstitial: env.ADMOB_IOS_REWARDED_INTERSTITIAL_ID,
     appOpen: env.ADMOB_IOS_APP_OPEN_ID,
+    native: env.ADMOB_IOS_NATIVE_ID,
   },
   android: {
     banner: env.ADMOB_ANDROID_BANNER_ID,
@@ -18,6 +19,7 @@ const adUnitIds: Record<AdmobFormat, string | undefined> = Platform.select({
     rewarded: env.ADMOB_ANDROID_REWARDED_ID,
     rewardedInterstitial: env.ADMOB_ANDROID_REWARDED_INTERSTITIAL_ID,
     appOpen: env.ADMOB_ANDROID_APP_OPEN_ID,
+    native: env.ADMOB_ANDROID_NATIVE_ID,
   },
 })
 

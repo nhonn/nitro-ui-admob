@@ -4,6 +4,7 @@ import {
   Admob,
   BannerAd,
   InterstitialAd,
+  NativeAd,
   RewardedAd,
   RewardedInterstitialAd,
   startAppOpenAds,
@@ -19,6 +20,7 @@ import {
 
 import { adUnitId } from './adUnits'
 import { Button } from './Button'
+import { NativeAdCard } from './NativeAdCard'
 
 function errorMessage(error: unknown) {
   return error instanceof Error ? error.message : String(error)
@@ -29,6 +31,7 @@ export function App() {
   const colorScheme = useColorScheme()
   const textColor = colorScheme === 'dark' ? 'white' : 'black'
   const [status, setStatus] = useState('Starting the Google Mobile Ads SDK...')
+  const [nativeAd, setNativeAd] = useState<NativeAd>()
   const [interstitials] = useState(
     () => new AdPreloader(() => InterstitialAd.load(adUnitId('interstitial'))),
   )
@@ -56,6 +59,27 @@ export function App() {
       stopAppOpenAds()
     }
   }, [interstitials, rewardedAds])
+
+  useEffect(() => {
+    let loaded: NativeAd | undefined
+    let active = true
+    NativeAd.load(adUnitId('native')).then(
+      (ad) => {
+        if (!active) {
+          ad.destroy()
+          return
+        }
+        ad.onAdClicked = () => setStatus('Native ad clicked.')
+        loaded = ad
+        setNativeAd(ad)
+      },
+      (error: unknown) => setStatus(errorMessage(error)),
+    )
+    return () => {
+      active = false
+      loaded?.destroy()
+    }
+  }, [])
 
   const onRewarded = useCallback(
     (reward: AdmobReward) => setStatus(`Earned ${reward.amount} ${reward.type}.`),
@@ -127,6 +151,7 @@ export function App() {
           size="mediumRectangle"
           layout={{ marginTop: 24 }}
         />
+        {nativeAd !== undefined && <NativeAdCard nativeAd={nativeAd} />}
       </ScrollViewContent>
     </ScrollView>
   )
