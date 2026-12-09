@@ -12,6 +12,8 @@ extension AdmobFormat {
       return "ca-app-pub-3940256099942544/6978759866"
     case .appopen:
       return "ca-app-pub-3940256099942544/5575463023"
+    case .native:
+      return "ca-app-pub-3940256099942544/3986624511"
     }
   }
 }

@@ -9,4 +9,5 @@ internal val AdmobFormat.testAdUnitId: String
       AdmobFormat.REWARDED -> "ca-app-pub-3940256099942544/5224354917"
       AdmobFormat.REWARDEDINTERSTITIAL -> "ca-app-pub-3940256099942544/5354046379"
       AdmobFormat.APPOPEN -> "ca-app-pub-3940256099942544/9257395921"
+      AdmobFormat.NATIVE -> "ca-app-pub-3940256099942544/2247696110"
     }
