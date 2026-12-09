@@ -30,9 +30,9 @@ The package depends on `nitro-core` `1.0.0-alpha.nightly.138.g43e09c161101` exac
 }
 ```
 
-:::warning NitroUI 0.3.0 pins `.137`
+:::warning NitroUI 0.3.0 through 0.5.0 pin `.137`
 
-NitroUI 0.3.0 pins nightly `.137`. Without the overrides above, the app resolves two `nitro-core` versions, which the NitroUI CLI rejects.
+NitroUI 0.3.0 through 0.5.0 pin nightly `.137`. Without the overrides above, the app resolves two `nitro-core` versions, which the NitroUI CLI rejects.
 
 :::
 
