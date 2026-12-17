@@ -35,9 +35,7 @@ export function App() {
   const [interstitials] = useState(
     () => new AdPreloader(() => InterstitialAd.load(adUnitId('interstitial'))),
   )
-  const [rewardedAds] = useState(
-    () => new AdPreloader(() => RewardedAd.load(adUnitId('rewarded'))),
-  )
+  const [rewardedAds] = useState(() => new AdPreloader(() => RewardedAd.load(adUnitId('rewarded'))))
 
   useEffect(() => {
     Admob.setRequestConfiguration({ maxAdContentRating: 'general' })
@@ -146,11 +144,7 @@ export function App() {
           layout={{ marginTop: 24 }}
           onAdFailedToLoad={(error) => setStatus(error.message)}
         />
-        <BannerAd
-          adUnitId={adUnitId('banner')}
-          size="mediumRectangle"
-          layout={{ marginTop: 24 }}
-        />
+        <BannerAd adUnitId={adUnitId('banner')} size="mediumRectangle" layout={{ marginTop: 24 }} />
         {nativeAd !== undefined && <NativeAdCard nativeAd={nativeAd} />}
       </ScrollViewContent>
     </ScrollView>

@@ -4,6 +4,18 @@ All notable changes to `nitro-ui-admob` are documented here. The format follows 
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-17
+
+### Added
+
+- Native ads: `NativeAd.load`, laid out with your own views through `<NativeAdView>`, `<NativeAsset>` and `<NativeMediaView>`.
+- `native` format for `Admob.testAdUnitId`.
+- [Documentation site](https://nitro-ui-admob.otterspark.xyz) with guides and an API reference.
+
+### Changed
+
+- `nitro-core` is now pinned to `1.0.0-alpha.nightly.137.gd4793c40b8b8` (was `1.0.0-alpha.nightly.138.g43e09c161101`), the version NitroUI 0.3.0 through 0.6.1 pin. Apps no longer need `overrides` for `nitro-core` and `nitrogen`: remove them when upgrading, then run `bun install` and `bun run nitro-ui prepare`.
+
 ## [0.1.0] - 2026-12-06
 
 ### Added
@@ -13,5 +25,6 @@ All notable changes to `nitro-ui-admob` are documented here. The format follows 
 - Ad expiry (`expiresAt`), `AdPreloader` and `startAppOpenAds`.
 - `onAdPaid` revenue events and server-side verification options for rewarded ads.
 
-[Unreleased]: https://github.com/nhonn/nitro-ui-admob/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/nhonn/nitro-ui-admob/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/nhonn/nitro-ui-admob/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/nhonn/nitro-ui-admob/releases/tag/v0.1.0

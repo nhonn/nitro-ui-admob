@@ -34,4 +34,11 @@ With [`AdPreloader`](./preloading.md), set `onAdPaid` on the ad `take()` returns
 <BannerAd adUnitId={adUnitId} onAdPaid={(value) => logRevenue(value)} />
 ```
 
+## Native ads
+
+```ts
+const nativeAd = await NativeAd.load(adUnitId)
+nativeAd.onAdPaid = (value) => logRevenue(value)
+```
+
 `analytics.logAdRevenue` and `logRevenue` stand for your analytics SDK.

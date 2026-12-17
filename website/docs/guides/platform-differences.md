@@ -30,3 +30,4 @@ The Swift and Kotlin implementations follow the same TypeScript specs. These are
 | `rewarded`             | `ca-app-pub-3940256099942544/1712485313` | `ca-app-pub-3940256099942544/5224354917` |
 | `rewardedInterstitial` | `ca-app-pub-3940256099942544/6978759866` | `ca-app-pub-3940256099942544/5354046379` |
 | `appOpen`              | `ca-app-pub-3940256099942544/5575463023` | `ca-app-pub-3940256099942544/9257395921` |
+| `native`               | `ca-app-pub-3940256099942544/3986624511` | `ca-app-pub-3940256099942544/2247696110` |

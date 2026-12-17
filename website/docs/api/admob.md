@@ -45,7 +45,7 @@ Replaces the settings applied to every later ad request. Call it before loading 
 static testAdUnitId(format: AdmobFormat): string
 ```
 
-Google's sample ad unit ID for `format` on the current platform. It always serves test ads. `format` is `'banner' | 'interstitial' | 'rewarded' | 'rewardedInterstitial' | 'appOpen'`. The IDs are listed in [platform differences](../guides/platform-differences.md#googles-sample-ad-units).
+Google's sample ad unit ID for `format` on the current platform. It always serves test ads. `format` is `'banner' | 'interstitial' | 'rewarded' | 'rewardedInterstitial' | 'appOpen' | 'native'`. The IDs are listed in [platform differences](../guides/platform-differences.md#googles-sample-ad-units).
 
 ## isShowingFullScreenAd
 

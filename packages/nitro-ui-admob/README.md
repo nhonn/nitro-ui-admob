@@ -1,6 +1,6 @@
 # nitro-ui-admob
 
-Google Mobile Ads (AdMob) for [NitroUI](https://nitro-ui.com) apps: banner, interstitial, rewarded, rewarded interstitial and app open ads. Uses the Google Mobile Ads SDK 13 on iOS (Swift Package Manager) and the GMA Next-Gen SDK on Android.
+Google Mobile Ads (AdMob) for [NitroUI](https://nitro-ui.com) apps: banner, native, interstitial, rewarded, rewarded interstitial and app open ads. Uses the Google Mobile Ads SDK 13 on iOS (Swift Package Manager) and the GMA Next-Gen SDK on Android.
 
 ## Install
 
@@ -11,14 +11,7 @@ bun run nitro-ui prepare
 
 The NitroUI CLI finds the package through its `nitro.json`, generates its bindings with the app's Nitrogen, links its Swift package into the iOS build and its Kotlin sources and Gradle dependencies into the Android runtime library.
 
-The package depends on `nitro-core` `1.0.0-alpha.nightly.138.g43e09c161101` exactly. The NitroUI CLI requires every module to resolve the same `nitro-core` as the SDK, so an app whose NitroUI release pins another nightly (NitroUI 0.3.0 through 0.5.0 pin `.137`) must override both packages in its `package.json`:
-
-```json
-"overrides": {
-  "nitro-core": "1.0.0-alpha.nightly.138.g43e09c161101",
-  "nitrogen": "1.0.0-alpha.nightly.138.g43e09c161101"
-}
-```
+The package depends on `nitro-core` `1.0.0-alpha.nightly.137.gd4793c40b8b8` exactly, the version NitroUI 0.3.0 through 0.6.1 pin. The NitroUI CLI requires every module to resolve the same `nitro-core` as the SDK, so use a NitroUI release that pins this version. Upgrading from 0.1.0: remove the `nitro-core` and `nitrogen` `overrides` it required.
 
 ## Setup
 
@@ -84,21 +77,54 @@ function Footer() {
 }
 ```
 
+### Native ads
+
+Lay out the ad's assets with your own views. The SDK records impressions and handles taps on the registered assets.
+
+```tsx
+import { NativeAd, NativeAdView, NativeAsset, NativeMediaView } from 'nitro-ui-admob'
+import { Text } from 'nitro-ui-renderer'
+
+const nativeAd = await NativeAd.load(Admob.testAdUnitId('native'))
+
+function NativeAdCard({ nativeAd }: { nativeAd: NativeAd }) {
+  return (
+    <NativeAdView nativeAd={nativeAd}>
+      <Text>Ad</Text>
+      <NativeAsset asset="headline">
+        <Text>{nativeAd.headline ?? ''}</Text>
+      </NativeAsset>
+      <NativeMediaView layout={{ aspectRatio: nativeAd.mediaAspectRatio || 16 / 9 }} />
+      {nativeAd.callToAction !== undefined && (
+        <NativeAsset asset="callToAction">
+          <Text>{nativeAd.callToAction}</Text>
+        </NativeAsset>
+      )}
+    </NativeAdView>
+  )
+}
+
+// Once no view shows the ad:
+nativeAd.destroy()
+```
+
 ## API
 
-| API                                                                                                 | Description                                                                                                                                                                                                                                                                                                                   |
-| --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Admob.setRequestConfiguration(configuration)`                                                      | Replaces the settings of every later request: `testDeviceIds`, `maxAdContentRating` (`general`, `parentalGuidance`, `teen`, `matureAudience`), `ageRestrictedTreatment` (`unspecified`, `child`, `teen`), `personalization` (`default`, `enabled`, `disabled` for non-personalized ads). Works before and after `initialize`. |
-| `Admob.initialize()`                                                                                | Starts the SDK once; later calls return the first result. Optional: loading an ad starts it too. Rejects without an app ID.                                                                                                                                                                                                   |
-| `Admob.testAdUnitId(format)`                                                                        | Google's sample ad unit for `banner`, `interstitial`, `rewarded`, `rewardedInterstitial` or `appOpen` on the current platform.                                                                                                                                                                                                |
-| `Admob.isShowingFullScreenAd`, `Admob.addOnAppForegroundListener(listener)`                         | Whether a full-screen ad is on screen; a listener for each return from the background.                                                                                                                                                                                                                                        |
-| `InterstitialAd`, `RewardedAd`, `RewardedInterstitialAd`, `AppOpenAd` `.load(id, options?)`         | Loads a full-screen ad. `options`: `keywords`, `contentUrl`, `neighboringContentUrls`. Rejects with `"<code>: <message>"`.                                                                                                                                                                                                    |
-| `ad.expiresAt`, `ad.show()`                                                                         | Ads expire one hour after loading (app open ads: four hours). `show()` presents the ad once; it throws when called again or after `expiresAt`.                                                                                                                                                                                |
-| `ad.onAdShown`, `onAdDismissed`, `onAdFailedToShow`, `onAdImpression`, `onAdClicked`, `onAdPaid`    | Full-screen events; `onAdPaid` reports `{ valueMicros, currencyCode, precision }`. Callbacks are cleared after dismissal or a failure to show.                                                                                                                                                                                |
-| `ad.reward`, `ad.onUserEarnedReward`, `ad.setServerSideVerificationOptions({ userId, customData })` | Rewarded formats only. Set verification options before `show()`.                                                                                                                                                                                                                                                              |
-| `new AdPreloader(load, onLoadError?)`                                                               | Keeps one full-screen ad ready: `start()`, `take()`, `isReady`, `stop()`. Replaces expired ads and retries failed loads after 5 s, doubling up to 5 min.                                                                                                                                                                      |
-| `startAppOpenAds({ adUnitId, requestOptions?, minimumInterval?, onWillShow?, onLoadError? })`       | Shows a preloaded app open ad on each return from the background, never on a cold start or over another full-screen ad. Returns a stop function.                                                                                                                                                                              |
-| `<BannerAd adUnitId size? requestOptions? … />`                                                     | A banner. `size` is `anchoredAdaptive` (default: full laid-out width, SDK height) or `banner`, `largeBanner`, `mediumRectangle`, `fullBanner`, `leaderboard`. Events: `onAdLoaded`, `onAdFailedToLoad`, `onAdImpression`, `onAdClicked`, `onAdPaid`, `onAdOpened`, `onAdClosed`, `onSizeChange`.                              |
+| API                                                                                                 | Description                                                                                                                                                                                                                                                                                                                     |
+| --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Admob.setRequestConfiguration(configuration)`                                                      | Replaces the settings of every later request: `testDeviceIds`, `maxAdContentRating` (`general`, `parentalGuidance`, `teen`, `matureAudience`), `ageRestrictedTreatment` (`unspecified`, `child`, `teen`), `personalization` (`default`, `enabled`, `disabled` for non-personalized ads). Works before and after `initialize`.   |
+| `Admob.initialize()`                                                                                | Starts the SDK once; later calls return the first result. Optional: loading an ad starts it too. Rejects without an app ID.                                                                                                                                                                                                     |
+| `Admob.testAdUnitId(format)`                                                                        | Google's sample ad unit for `banner`, `interstitial`, `rewarded`, `rewardedInterstitial`, `appOpen` or `native` on the current platform.                                                                                                                                                                                        |
+| `Admob.isShowingFullScreenAd`, `Admob.addOnAppForegroundListener(listener)`                         | Whether a full-screen ad is on screen; a listener for each return from the background.                                                                                                                                                                                                                                          |
+| `InterstitialAd`, `RewardedAd`, `RewardedInterstitialAd`, `AppOpenAd` `.load(id, options?)`         | Loads a full-screen ad. `options`: `keywords`, `contentUrl`, `neighboringContentUrls`. Rejects with `"<code>: <message>"`.                                                                                                                                                                                                      |
+| `ad.expiresAt`, `ad.show()`                                                                         | Ads expire one hour after loading (app open ads: four hours). `show()` presents the ad once; it throws when called again or after `expiresAt`.                                                                                                                                                                                  |
+| `ad.onAdShown`, `onAdDismissed`, `onAdFailedToShow`, `onAdImpression`, `onAdClicked`, `onAdPaid`    | Full-screen events; `onAdPaid` reports `{ valueMicros, currencyCode, precision }`. Callbacks are cleared after dismissal or a failure to show.                                                                                                                                                                                  |
+| `ad.reward`, `ad.onUserEarnedReward`, `ad.setServerSideVerificationOptions({ userId, customData })` | Rewarded formats only. Set verification options before `show()`.                                                                                                                                                                                                                                                                |
+| `new AdPreloader(load, onLoadError?)`                                                               | Keeps one full-screen ad ready: `start()`, `take()`, `isReady`, `stop()`. Replaces expired ads and retries failed loads after 5 s, doubling up to 5 min.                                                                                                                                                                        |
+| `startAppOpenAds({ adUnitId, requestOptions?, minimumInterval?, onWillShow?, onLoadError? })`       | Shows a preloaded app open ad on each return from the background, never on a cold start or over another full-screen ad. Returns a stop function.                                                                                                                                                                                |
+| `<BannerAd adUnitId size? requestOptions? … />`                                                     | A banner. `size` is `anchoredAdaptive` (default: full laid-out width, SDK height) or `banner`, `largeBanner`, `mediumRectangle`, `fullBanner`, `leaderboard`. Events: `onAdLoaded`, `onAdFailedToLoad`, `onAdImpression`, `onAdClicked`, `onAdPaid`, `onAdOpened`, `onAdClosed`, `onSizeChange`.                                |
+| `NativeAd.load(id, options?)`                                                                       | Loads a native ad. Assets: `headline`, `body`, `callToAction`, `advertiser`, `store`, `price`, `starRating`, `icon`, `mediaAspectRatio`, `hasVideoContent`. Events: `onAdImpression`, `onAdClicked`, `onAdPaid`, `onAdOpened`, `onAdClosed`. `expiresAt` is one hour after loading. Call `destroy()` once no view shows the ad. |
+| `<NativeAdView nativeAd>`, `<NativeAsset asset>`, `<NativeMediaView>`                               | Lay out a native ad: the container, a view per displayed asset, and the main image or video. Do not attach gesture recognizers to assets.                                                                                                                                                                                       |
 
 `AdmobError.code` is the numeric error code on iOS, the SDK `ErrorCode` name on Android, or `initialization-failed`.
 

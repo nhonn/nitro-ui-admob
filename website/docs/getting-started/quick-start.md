@@ -62,6 +62,7 @@ Replace `Admob.testAdUnitId(...)` with the ad unit IDs from the AdMob console be
 
 ## Next
 
+- [Native ads](../guides/native-ads.md): lay out ads with your own views.
 - [Full-screen ads](../guides/full-screen-ads.md): the load, show, dismiss lifecycle.
 - [Rewarded ads](../guides/rewarded-ads.md): rewards and server-side verification.
 - [App open ads](../guides/app-open-ads.md): one call with `startAppOpenAds`.

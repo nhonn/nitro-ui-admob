@@ -14,25 +14,30 @@ import type {
 } from 'nitro-ui-admob'
 ```
 
-| Type                                                                        | Kind      | Used by                                 |
-| --------------------------------------------------------------------------- | --------- | --------------------------------------- |
-| [`AdmobRequestConfiguration`](#admobrequestconfiguration)                   | Interface | `Admob.setRequestConfiguration`         |
-| [`AdmobMaxAdContentRating`](#admobmaxadcontentrating)                       | Union     | `AdmobRequestConfiguration`             |
-| [`AdmobAgeRestrictedTreatment`](#admobagerestrictedtreatment)               | Union     | `AdmobRequestConfiguration`             |
-| [`AdmobPersonalization`](#admobpersonalization)                             | Union     | `AdmobRequestConfiguration`             |
-| [`AdmobRequestOptions`](#admobrequestoptions)                               | Interface | `load()`, `BannerAd`, `startAppOpenAds` |
-| [`AdmobFormat`](#admobformat)                                               | Union     | `Admob.testAdUnitId`                    |
-| [`AdmobAdValue`](#admobadvalue)                                             | Interface | `onAdPaid`                              |
-| [`AdmobAdValuePrecision`](#admobadvalueprecision)                           | Union     | `AdmobAdValue`                          |
-| [`AdmobReward`](#admobreward)                                               | Interface | Rewarded formats                        |
-| [`AdmobServerSideVerificationOptions`](#admobserversideverificationoptions) | Interface | `setServerSideVerificationOptions`      |
-| [`AdmobListenerSubscription`](#admoblistenersubscription)                   | Interface | `Admob.addOnAppForegroundListener`      |
-| [`BannerAdSize`](#banneradsize)                                             | Union     | `BannerAd`                              |
-| [`BannerAdDimensions`](#banneraddimensions)                                 | Interface | `BannerAd` events                       |
-| [`AdmobError`](./errors.md)                                                 | Interface | Error callbacks                         |
-| [`BannerAdProps`](./banner-ad.md#props)                                     | Interface | `BannerAd`                              |
-| [`AppOpenAdsOptions`](./start-app-open-ads.md#appopenadsoptions)            | Interface | `startAppOpenAds`                       |
-| [`BannerAdView`](./banner-ad.md#banneradview)                               | Class     | The native view behind `BannerAd`       |
+| Type                                                                        | Kind      | Used by                                  |
+| --------------------------------------------------------------------------- | --------- | ---------------------------------------- |
+| [`AdmobRequestConfiguration`](#admobrequestconfiguration)                   | Interface | `Admob.setRequestConfiguration`          |
+| [`AdmobMaxAdContentRating`](#admobmaxadcontentrating)                       | Union     | `AdmobRequestConfiguration`              |
+| [`AdmobAgeRestrictedTreatment`](#admobagerestrictedtreatment)               | Union     | `AdmobRequestConfiguration`              |
+| [`AdmobPersonalization`](#admobpersonalization)                             | Union     | `AdmobRequestConfiguration`              |
+| [`AdmobRequestOptions`](#admobrequestoptions)                               | Interface | `load()`, `BannerAd`, `startAppOpenAds`  |
+| [`AdmobFormat`](#admobformat)                                               | Union     | `Admob.testAdUnitId`                     |
+| [`AdmobAdValue`](#admobadvalue)                                             | Interface | `onAdPaid`                               |
+| [`AdmobAdValuePrecision`](#admobadvalueprecision)                           | Union     | `AdmobAdValue`                           |
+| [`AdmobReward`](#admobreward)                                               | Interface | Rewarded formats                         |
+| [`AdmobServerSideVerificationOptions`](#admobserversideverificationoptions) | Interface | `setServerSideVerificationOptions`       |
+| [`AdmobListenerSubscription`](#admoblistenersubscription)                   | Interface | `Admob.addOnAppForegroundListener`       |
+| [`BannerAdSize`](#banneradsize)                                             | Union     | `BannerAd`                               |
+| [`BannerAdDimensions`](#banneraddimensions)                                 | Interface | `BannerAd` events                        |
+| [`NativeAdAsset`](#nativeadasset)                                           | Union     | `NativeAsset`                            |
+| [`AdmobError`](./errors.md)                                                 | Interface | Error callbacks                          |
+| [`BannerAdProps`](./banner-ad.md#props)                                     | Interface | `BannerAd`                               |
+| [`NativeAdViewProps`](./native-ad-view.md)                                  | Interface | `NativeAdView`                           |
+| [`NativeAssetProps`](./native-ad-view.md#nativeasset)                       | Interface | `NativeAsset`                            |
+| [`NativeMediaViewProps`](./native-ad-view.md#nativemediaview)               | Interface | `NativeMediaView`                        |
+| [`NativeAdMediaView`](./native-ad-view.md#nativeadmediaview)                | Class     | The native view behind `NativeMediaView` |
+| [`AppOpenAdsOptions`](./start-app-open-ads.md#appopenadsoptions)            | Interface | `startAppOpenAds`                        |
+| [`BannerAdView`](./banner-ad.md#banneradview)                               | Class     | The native view behind `BannerAd`        |
 
 ## AdmobRequestConfiguration
 
@@ -82,7 +87,8 @@ Targeting for a single ad request.
 ## AdmobFormat
 
 ```ts
-type AdmobFormat = 'banner' | 'interstitial' | 'rewarded' | 'rewardedInterstitial' | 'appOpen'
+type AdmobFormat =
+  'banner' | 'interstitial' | 'rewarded' | 'rewardedInterstitial' | 'appOpen' | 'native'
 ```
 
 An ad format with a Google sample ad unit, see [`Admob.testAdUnitId`](./admob.md#testadunitid).
@@ -153,3 +159,12 @@ The size of a banner ad in points (iOS) or dp (Android).
 | -------- | -------- |
 | `width`  | `number` |
 | `height` | `number` |
+
+## NativeAdAsset
+
+```ts
+type NativeAdAsset =
+  'headline' | 'body' | 'callToAction' | 'icon' | 'advertiser' | 'store' | 'price' | 'starRating'
+```
+
+A part of a [`NativeAd`](./native-ad.md#assets) that a [`NativeAsset`](./native-ad-view.md#nativeasset) displays.

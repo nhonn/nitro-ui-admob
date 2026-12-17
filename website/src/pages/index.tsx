@@ -73,7 +73,7 @@ function Hero() {
   return (
     <header className={styles.hero}>
       <div className={styles.heroMeta}>
-        <span className={styles.badgeNew}>0.1.0</span>
+        <span className={styles.badgeNew}>0.2.0</span>
         <span>Nitro 1.0 · iOS and Android</span>
       </div>
       {/* 80px display, -2px tracking: keep it to two short lines. */}
@@ -83,8 +83,8 @@ function Hero() {
         NitroUI apps
       </h1>
       <p className={styles.heroSubtitle}>
-        Banner, interstitial, rewarded, rewarded interstitial and app open ads on the Google Mobile
-        Ads SDK 13 (iOS) and the GMA Next-Gen SDK (Android), with typed Swift and Kotlin
+        Banner, native, interstitial, rewarded, rewarded interstitial and app open ads on the Google
+        Mobile Ads SDK 13 (iOS) and the GMA Next-Gen SDK (Android), with typed Swift and Kotlin
         implementations.
       </p>
       <div className={styles.heroActions}>
@@ -138,11 +138,11 @@ const products: ProductCard[] = [
   },
   {
     tone: 'dark',
-    eyebrow: 'AdPreloader',
-    title: 'Always ready',
-    tagline: 'Keeps one ad loaded, replaces it before it expires, retries with backoff.',
-    to: '/docs/guides/preloading',
-    mark: '5 s → 5 min',
+    eyebrow: '<NativeAdView>',
+    title: 'Native ads',
+    tagline: 'Lay out headline, media and call to action with your own NitroUI views.',
+    to: '/docs/guides/native-ads',
+    mark: '8 assets',
   },
 ]
 
@@ -152,7 +152,7 @@ function ProductMatrix() {
       <div className={styles.sectionHeader}>
         <h2 className={styles.sectionTitle}>Every AdMob format</h2>
         <p className={styles.sectionSubtitle}>
-          One package for the five formats, plus the helpers Google recommends around them.
+          One package for the six formats, plus the helpers Google recommends around them.
         </p>
       </div>
       <div className={styles.productMatrix}>
@@ -226,10 +226,10 @@ const icons = {
       <path d="M12 10v4M12 17.5h.01" />
     </svg>
   ),
-  minus: (
+  clock: (
     <svg {...iconProps}>
       <circle cx="12" cy="12" r="9" />
-      <path d="M8 12h8" />
+      <path d="M12 7v5l3 2" />
     </svg>
   ),
   pill: (
@@ -281,11 +281,11 @@ const features: Feature[] = [
     icon: 'warning',
   },
   {
-    title: 'No leaked callbacks',
+    title: 'Always ready',
     description:
-      'Callbacks are cleared after dismissal, so closures that capture the ad are freed.',
-    to: '/docs/api/interstitial-ad',
-    icon: 'minus',
+      'AdPreloader keeps a full-screen ad loaded, replaces expired ones and retries with backoff.',
+    to: '/docs/guides/preloading',
+    icon: 'clock',
   },
   {
     title: 'App ID stays native',
@@ -359,6 +359,23 @@ function onWatchVideo() {
 }`,
   },
   {
+    id: 'native',
+    label: 'Native',
+    code: `import { NativeAdView, NativeAsset, NativeMediaView } from 'nitro-ui-admob'
+
+// const nativeAd = await NativeAd.load(Admob.testAdUnitId('native'))
+<NativeAdView nativeAd={nativeAd}>
+  <Text>Ad</Text>
+  <NativeAsset asset="headline">
+    <Text>{nativeAd.headline ?? ''}</Text>
+  </NativeAsset>
+  <NativeMediaView layout={{ aspectRatio: 16 / 9 }} />
+  <NativeAsset asset="callToAction">
+    <Text>{nativeAd.callToAction ?? ''}</Text>
+  </NativeAsset>
+</NativeAdView>`,
+  },
+  {
     id: 'errors',
     label: 'Errors',
     code: `try {
@@ -386,7 +403,7 @@ function CodeShowcase() {
         <div className={styles.showcaseText}>
           <h2 className={styles.sectionTitle}>A small, typed API</h2>
           <p className={styles.sectionSubtitle}>
-            Static loaders return native ad objects. Assign callbacks, call show() once, and let the
+            Static loaders return typed ad objects. Assign callbacks, call show() once, and let the
             helpers handle expiry and retries.
           </p>
           <Link className={styles.buttonSecondary} to="/docs/guides/full-screen-ads">
@@ -417,7 +434,7 @@ function CodeShowcase() {
 
 // Four countable facts (methods, error codes, platform minimums...). Count them from the source.
 const stats = [
-  { value: '5', label: 'Ad formats' },
+  { value: '6', label: 'Ad formats' },
   { value: '6', label: 'Banner sizes' },
   { value: '8', label: 'Banner events' },
   { value: 'iOS 16+', label: 'Swift Package minimum' },

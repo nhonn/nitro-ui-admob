@@ -54,4 +54,4 @@ function useInterstitials(adUnitId: string) {
 }
 ```
 
-`take()` hands the ad to you: assign its callbacks before calling `show()`. App open ads have a ready-made wrapper, [`startAppOpenAds`](./app-open-ads.md).
+`take()` hands the ad to you: assign its callbacks before calling `show()`. App open ads have a ready-made wrapper, [`startAppOpenAds`](./app-open-ads.md). Do not preload [native ads](./native-ads.md#expiry-and-cleanup) this way: dropped ads are not destroyed.

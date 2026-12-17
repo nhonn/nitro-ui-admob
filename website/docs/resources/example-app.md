@@ -29,6 +29,7 @@ bun run android --device <adb-serial>
 | Interstitial and rewarded | Two `AdPreloader`s, shown from buttons with `take()`.                                          |
 | Rewarded interstitial     | Loaded on tap with `keywords` and server-side verification options.                            |
 | App open ads              | `startAppOpenAds`; background and reopen the app to see one.                                   |
+| Native ad                 | `NativeAd.load`, laid out as a card in `NativeAdCard.tsx`.                                     |
 | Banners                   | An adaptive banner and a `mediumRectangle`.                                                    |
 
 ## Your own AdMob IDs
@@ -44,7 +45,7 @@ Write plain `KEY=value` lines without quotes: Xcode reads the file as an xcconfi
 
 ## Harness tests
 
-[`example/__tests__`](https://github.com/nhonn/nitro-ui-admob/tree/master/example/__tests__) holds [nitro-ui-harness](https://www.npmjs.com/package/nitro-ui-harness) tests that run inside the app against the native module: sample ad unit IDs, SDK start, and fixed and adaptive banner sizes.
+[`example/__tests__`](https://github.com/nhonn/nitro-ui-admob/tree/master/example/__tests__) holds [nitro-ui-harness](https://www.npmjs.com/package/nitro-ui-harness) tests that run inside the app against the native module: sample ad unit IDs, SDK start, fixed and adaptive banner sizes, and registering, rebinding and releasing a native ad.
 
 ```sh
 bun run test:ios --device "<simulator name or UDID>"

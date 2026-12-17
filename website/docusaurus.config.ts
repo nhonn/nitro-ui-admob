@@ -8,7 +8,7 @@ const npm = 'https://www.npmjs.com/package/nitro-ui-admob'
 const config: Config = {
   title: 'nitro-ui-admob',
   tagline:
-    'Google Mobile Ads (AdMob) for NitroUI apps: banner, interstitial, rewarded, rewarded interstitial and app open ads.',
+    'Google Mobile Ads (AdMob) for NitroUI apps: banner, native, interstitial, rewarded, rewarded interstitial and app open ads.',
   favicon: 'img/logo.svg',
 
   url: 'https://nitro-ui-admob.otterspark.xyz',
@@ -67,9 +67,9 @@ const config: Config = {
       respectPrefersColorScheme: false,
     },
     announcementBar: {
-      id: 'release-0-1-0',
+      id: 'release-0-2-0',
       content:
-        'nitro-ui-admob 0.1.0 is out. <a href="/docs/resources/changelog">Read the changelog</a>',
+        'nitro-ui-admob 0.2.0 is out with native ads. <a href="/docs/resources/changelog">Read the changelog</a>',
       isCloseable: true,
     },
     navbar: {
@@ -101,6 +101,7 @@ const config: Config = {
           items: [
             { label: 'Full-screen ads', to: '/docs/guides/full-screen-ads' },
             { label: 'Banner ads', to: '/docs/guides/banner-ads' },
+            { label: 'Native ads', to: '/docs/guides/native-ads' },
             { label: 'App open ads', to: '/docs/guides/app-open-ads' },
             { label: 'Errors', to: '/docs/guides/errors' },
           ],
@@ -110,6 +111,7 @@ const config: Config = {
           items: [
             { label: 'Admob', to: '/docs/api/admob' },
             { label: 'BannerAd', to: '/docs/api/banner-ad' },
+            { label: 'NativeAd', to: '/docs/api/native-ad' },
             { label: 'Types', to: '/docs/api/types' },
           ],
         },

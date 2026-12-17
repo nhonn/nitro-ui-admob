@@ -1,6 +1,6 @@
 ---
 title: Installation
-description: Add nitro-ui-admob to a NitroUI app and align nitro-core.
+description: Add nitro-ui-admob to a NitroUI app and check its nitro-core version.
 ---
 
 # Installation
@@ -19,22 +19,17 @@ The NitroUI CLI finds the package through its `nitro.json`, generates its bindin
 | `nitro-ui-renderer` | `>=0.3.0` |
 | `react`             | `>=19`    |
 
-## Pin `nitro-core`
+## `nitro-core` version
 
-The package depends on `nitro-core` `1.0.0-alpha.nightly.138.g43e09c161101` exactly. The NitroUI CLI requires every module to resolve the same `nitro-core` as the SDK, so an app whose NitroUI release pins another nightly must override both packages in its `package.json`:
+The package depends on `nitro-core` `1.0.0-alpha.nightly.137.gd4793c40b8b8` exactly, the version NitroUI 0.3.0 through 0.6.1 pin. The NitroUI CLI requires every module to resolve the same `nitro-core` as the SDK, so use a NitroUI release that pins this version.
 
-```json
-"overrides": {
-  "nitro-core": "1.0.0-alpha.nightly.138.g43e09c161101",
-  "nitrogen": "1.0.0-alpha.nightly.138.g43e09c161101"
-}
-```
+## Upgrade from 0.1.0
 
-:::warning NitroUI 0.3.0 through 0.5.0 pin `.137`
+0.1.0 pinned a newer `nitro-core` than NitroUI and needed `overrides` in the app's `package.json`. Since 0.2.0 they are not needed:
 
-NitroUI 0.3.0 through 0.5.0 pin nightly `.137`. Without the overrides above, the app resolves two `nitro-core` versions, which the NitroUI CLI rejects.
-
-:::
+1. Remove `nitro-core` and `nitrogen` from `overrides`.
+2. Run `bun add nitro-ui-admob@latest`.
+3. Run `bun run nitro-ui prepare`, then rebuild the app.
 
 ## Native dependencies
 
