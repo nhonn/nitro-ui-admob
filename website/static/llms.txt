@@ -1,0 +1,55 @@
+# nitro-ui-admob
+
+> Google Mobile Ads (AdMob) for NitroUI apps on iOS and Android: banner, native, interstitial, rewarded, rewarded interstitial and app open ads, from a typed TypeScript and React API with Swift and Kotlin native code built on Nitro 1.0. Install with `bun add nitro-ui-admob`; requires `nitro-ui-renderer` 0.3.0 or later and React 19.
+
+- Uses the Google Mobile Ads SDK 13 on iOS (Swift Package Manager) and the GMA Next-Gen SDK (`ads-mobile-sdk`) on Android.
+- Targets NitroUI apps, not React Native.
+- The AdMob app ID comes from `Info.plist` (`GADApplicationIdentifier`) and `AndroidManifest.xml`; JavaScript never passes it.
+- Consent (UMP) and App Tracking Transparency are not included: gather consent with a separate package, then call `Admob.setRequestConfiguration`.
+- `Admob.testAdUnitId(format)` returns Google's sample ad unit for each format.
+
+## Overview
+
+- [Overview](https://nitro-ui-admob.otterspark.xyz/docs): What the package covers and its requirements.
+
+## Getting started
+
+- [Installation](https://nitro-ui-admob.otterspark.xyz/docs/getting-started/installation): Add nitro-ui-admob to a NitroUI app and check its nitro-core version.
+- [Native setup](https://nitro-ui-admob.otterspark.xyz/docs/getting-started/native-setup): Add your AdMob app ID to Info.plist and AndroidManifest.xml.
+- [Quick start](https://nitro-ui-admob.otterspark.xyz/docs/getting-started/quick-start): Show a banner and an interstitial with Google's test ad units.
+
+## Guides
+
+- [App open ads](https://nitro-ui-admob.otterspark.xyz/docs/guides/app-open-ads): Show an app open ad each time the app returns from the background.
+- [Banner ads](https://nitro-ui-admob.otterspark.xyz/docs/guides/banner-ads): Lay out adaptive and fixed-size banners with BannerAd.
+- [Errors and troubleshooting](https://nitro-ui-admob.otterspark.xyz/docs/guides/errors): How load, show and banner errors are reported, and what to check.
+- [Full-screen ads](https://nitro-ui-admob.otterspark.xyz/docs/guides/full-screen-ads): Load, show and dismiss interstitial, rewarded, rewarded interstitial and app open ads.
+- [Native ads](https://nitro-ui-admob.otterspark.xyz/docs/guides/native-ads): Lay out a native ad's headline, media and call to action with your own NitroUI views.
+- [Platform differences](https://nitro-ui-admob.otterspark.xyz/docs/guides/platform-differences): Where iOS and Android behave differently.
+- [Preloading](https://nitro-ui-admob.otterspark.xyz/docs/guides/preloading): Keep one full-screen ad ready with AdPreloader.
+- [Request configuration](https://nitro-ui-admob.otterspark.xyz/docs/guides/request-configuration): Test devices, content rating, age treatment, personalization and per-request targeting.
+- [Revenue](https://nitro-ui-admob.otterspark.xyz/docs/guides/revenue): Report impression-level ad revenue with onAdPaid.
+- [Rewarded ads](https://nitro-ui-admob.otterspark.xyz/docs/guides/rewarded-ads): Grant rewards and verify them on your server.
+
+## API reference
+
+- [AdPreloader](https://nitro-ui-admob.otterspark.xyz/docs/api/ad-preloader): Keeps one full-screen ad ready.
+- [Admob](https://nitro-ui-admob.otterspark.xyz/docs/api/admob): The Google Mobile Ads SDK entry point.
+- [AppOpenAd](https://nitro-ui-admob.otterspark.xyz/docs/api/app-open-ad): A full-screen ad shown when the app comes to the foreground.
+- [BannerAd](https://nitro-ui-admob.otterspark.xyz/docs/api/banner-ad): The banner ad component and its native view.
+- [AdmobError](https://nitro-ui-admob.otterspark.xyz/docs/api/errors): The error type and the messages the package throws.
+- [InterstitialAd](https://nitro-ui-admob.otterspark.xyz/docs/api/interstitial-ad): A full-screen ad shown at natural transition points.
+- [NativeAdView](https://nitro-ui-admob.otterspark.xyz/docs/api/native-ad-view): The components that lay out a native ad.
+- [NativeAd](https://nitro-ui-admob.otterspark.xyz/docs/api/native-ad): A loaded native ad and its assets.
+- [RewardedAd](https://nitro-ui-admob.otterspark.xyz/docs/api/rewarded-ad): A full-screen ad that grants a reward when watched.
+- [RewardedInterstitialAd](https://nitro-ui-admob.otterspark.xyz/docs/api/rewarded-interstitial-ad): A rewarded full-screen ad shown at transition points without an opt-in.
+- [startAppOpenAds](https://nitro-ui-admob.otterspark.xyz/docs/api/start-app-open-ads): Shows an app open ad on each return from the background.
+- [Types](https://nitro-ui-admob.otterspark.xyz/docs/api/types): Every exported type of nitro-ui-admob.
+
+## Optional
+
+- [Example app](https://nitro-ui-admob.otterspark.xyz/docs/resources/example-app): The NitroUI app in example/ that shows each ad format.
+- [Changelog](https://nitro-ui-admob.otterspark.xyz/docs/resources/changelog): Release notes for nitro-ui-admob.
+- [Package README](https://github.com/nhonn/nitro-ui-admob/blob/master/packages/nitro-ui-admob/README.md): Setup, usage and the full API table in one file.
+- [npm package](https://www.npmjs.com/package/nitro-ui-admob)
+- [Source on GitHub](https://github.com/nhonn/nitro-ui-admob)

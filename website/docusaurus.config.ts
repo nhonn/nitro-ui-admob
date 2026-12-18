@@ -60,6 +60,13 @@ const config: Config = {
   ],
 
   themeConfig: {
+    metadata: [
+      {
+        name: 'keywords',
+        content:
+          'admob, google mobile ads, nitroui, nitro-ui, nitro modules, ios, android, banner ads, native ads, interstitial ads, rewarded ads, app open ads, ad monetization',
+      },
+    ],
     // The MiniMax design has no dark palette; enable the switch only after adding dark tokens.
     colorMode: {
       defaultMode: 'light',

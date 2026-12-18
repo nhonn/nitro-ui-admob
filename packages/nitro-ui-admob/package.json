@@ -1,7 +1,7 @@
 {
   "name": "nitro-ui-admob",
   "version": "0.2.1",
-  "description": "Google Mobile Ads (AdMob) for NitroUI apps: banner, native, interstitial, rewarded, rewarded interstitial and app open ads.",
+  "description": "Google Mobile Ads (AdMob) for NitroUI apps on iOS and Android: banner, native, interstitial, rewarded, rewarded interstitial and app open ads.",
   "type": "module",
   "module": "./src/index.ts",
   "types": "./src/index.ts",
@@ -47,11 +47,23 @@
     "nitro-ui",
     "nitro",
     "nitro-modules",
+    "nitrogen",
+    "react",
     "ios",
     "android",
     "admob",
+    "google-admob",
+    "google-mobile-ads",
+    "gma",
     "ads",
-    "google-mobile-ads"
+    "mobile-ads",
+    "banner-ads",
+    "native-ads",
+    "interstitial-ads",
+    "rewarded-ads",
+    "rewarded-interstitial",
+    "app-open-ads",
+    "monetization"
   ],
   "license": "MIT",
   "author": "Noah Nguyen <noahnguyen078@gmail.com>",
@@ -60,7 +72,7 @@
     "url": "git+https://github.com/nhonn/nitro-ui-admob.git",
     "directory": "packages/nitro-ui-admob"
   },
-  "homepage": "https://github.com/nhonn/nitro-ui-admob#readme",
+  "homepage": "https://nitro-ui-admob.otterspark.xyz",
   "bugs": {
     "url": "https://github.com/nhonn/nitro-ui-admob/issues"
   },
