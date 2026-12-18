@@ -4,6 +4,12 @@ All notable changes to `nitro-ui-admob` are documented here. The format follows 
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-18
+
+### Changed
+
+- Releases are published from GitHub Actions with npm provenance, and mirrored to GitHub Packages as `@nhonn/nitro-ui-admob`. No code changes.
+
 ## [0.2.0] - 2026-12-17
 
 ### Added
@@ -25,6 +31,7 @@ All notable changes to `nitro-ui-admob` are documented here. The format follows 
 - Ad expiry (`expiresAt`), `AdPreloader` and `startAppOpenAds`.
 - `onAdPaid` revenue events and server-side verification options for rewarded ads.
 
-[Unreleased]: https://github.com/nhonn/nitro-ui-admob/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/nhonn/nitro-ui-admob/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/nhonn/nitro-ui-admob/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/nhonn/nitro-ui-admob/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/nhonn/nitro-ui-admob/releases/tag/v0.1.0
