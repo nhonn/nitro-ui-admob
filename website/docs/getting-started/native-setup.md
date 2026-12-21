@@ -46,7 +46,26 @@ Google publishes sample app IDs that always serve test ads. The [example app](..
 | iOS      | `ca-app-pub-3940256099942544~1458002511` |
 | Android  | `ca-app-pub-3940256099942544~3347511713` |
 
-For ad units, use [`Admob.testAdUnitId(format)`](../api/admob.md#testadunitid) during development.
+For ad units, use [`Admob.testAdUnitId(format)`](../api/admob.md#testadunitid) during development, or [`adUnitId(format)`](#ad-unit-ids-from-env), which falls back to it.
+
+## Ad unit IDs from `.env`
+
+[`adUnitId(format)`](../api/admob.md#adunitid) reads one ad unit per format from the app's `.env` files, which NitroUI inlines into the bundle:
+
+```sh
+# .env
+NITRO_PUBLIC_ADMOB_IOS_BANNER_ID=ca-app-pub-xxxxxxxxxxxxxxxx/nnnnnnnnnn
+NITRO_PUBLIC_ADMOB_ANDROID_BANNER_ID=ca-app-pub-xxxxxxxxxxxxxxxx/nnnnnnnnnn
+# Also INTERSTITIAL, REWARDED, REWARDED_INTERSTITIAL, APP_OPEN and NATIVE.
+```
+
+```tsx
+<BannerAd adUnitId={adUnitId('banner')} />
+```
+
+A missing key gives Google's sample ad unit in development and throws in production. Pass an ID directly when you need more than one ad unit per format.
+
+The app ID can come from `.env` too: NitroUI adds `NITRO_PUBLIC_*` keys to the iOS build settings and Android manifest placeholders, so use `$(NITRO_PUBLIC_ADMOB_IOS_APP_ID)` in `Info.plist` and `${NITRO_PUBLIC_ADMOB_ANDROID_APP_ID}` in `AndroidManifest.xml`.
 
 ## Consent
 

@@ -2,3 +2,15 @@
 printWidth = 100
 semi = false
 singleQuote = true
+
+[lint]
+denyWarnings = true
+ignorePatterns = ["**/nitrogen/generated/**", "**/.nitro/**", "**/.build/**", "**/nitro-env.d.ts"]
+
+[lint.categories]
+correctness = "error"
+suspicious = "error"
+
+[lint.rules]
+# The automatic JSX runtime needs no React in scope; importing it fails tsc (TS6133).
+"react/react-in-jsx-scope" = "off"

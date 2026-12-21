@@ -65,20 +65,20 @@ describe('Admob', () => {
       )
 
       const firstRef = createRef<NativeAdMediaView>()
-      const { rerender, unmount } = await render(card(firstRef, 'first'))
+      const screen = await render(card(firstRef, 'first'))
       const first = firstRef.current
       await waitFor(() => expect(first?.hasMediaContent).toBe(true), { timeout: 5000 })
       // The SDK records an impression only for a registered ad view on screen.
       await waitFor(() => expect(onAdImpression).toHaveBeenCalled(), { timeout: 20000 })
 
       const secondRef = createRef<NativeAdMediaView>()
-      await rerender(card(secondRef, 'second'))
+      await screen.rerender(card(secondRef, 'second'))
       const second = secondRef.current
       expect(second).not.toBe(first)
       expect(first?.hasMediaContent).toBe(false)
       await waitFor(() => expect(second?.hasMediaContent).toBe(true), { timeout: 5000 })
 
-      await unmount()
+      await screen.unmount()
       expect(second?.hasMediaContent).toBe(false)
     } finally {
       nativeAd.destroy()

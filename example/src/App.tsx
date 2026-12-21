@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import {
   AdPreloader,
   Admob,
+  adUnitId,
   BannerAd,
   InterstitialAd,
   NativeAd,
@@ -18,7 +19,6 @@ import {
   useSafeAreaInsets,
 } from 'nitro-ui-renderer'
 
-import { adUnitId } from './adUnits'
 import { Button } from './Button'
 import { NativeAdCard } from './NativeAdCard'
 
@@ -70,6 +70,7 @@ export function App() {
         ad.onAdClicked = () => setStatus('Native ad clicked.')
         loaded = ad
         setNativeAd(ad)
+        return
       },
       (error: unknown) => setStatus(errorMessage(error)),
     )
@@ -116,6 +117,7 @@ export function App() {
         ad.onUserEarnedReward = onRewarded
         ad.onAdFailedToShow = (error) => setStatus(error.message)
         ad.show()
+        return
       },
       (error: unknown) => setStatus(errorMessage(error)),
     )

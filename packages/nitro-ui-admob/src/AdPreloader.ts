@@ -76,6 +76,7 @@ export class AdPreloader<Ad extends ExpiringAd> {
           this.ad = undefined
           this.fill()
         })
+        return
       },
       (error: unknown) => {
         this.loading = false

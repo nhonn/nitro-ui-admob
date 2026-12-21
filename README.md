@@ -48,12 +48,12 @@ Add your AdMob app ID to `Info.plist` (`GADApplicationIdentifier`) and `AndroidM
 
 ## Requirements
 
-| Requirement         | Version                                                   |
-| ------------------- | --------------------------------------------------------- |
-| `nitro-ui-renderer` | 0.3.0 or later                                            |
-| `react`             | 19 or later                                               |
-| iOS                 | 16 or later, Google Mobile Ads SDK 13.13.0 or later (SPM) |
-| Android             | GMA Next-Gen SDK (`ads-mobile-sdk`) 1.7.0                 |
+| Requirement                          | Version                                                   |
+| ------------------------------------ | --------------------------------------------------------- |
+| `nitro-ui-core`, `nitro-ui-renderer` | 0.7.0 or later                                            |
+| `react`                              | 19 or later                                               |
+| iOS                                  | 16 or later, Google Mobile Ads SDK 13.13.0 or later (SPM) |
+| Android                              | GMA Next-Gen SDK (`ads-mobile-sdk`) 1.7.0                 |
 
 ## FAQ
 

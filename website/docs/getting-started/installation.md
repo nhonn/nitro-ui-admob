@@ -16,12 +16,13 @@ The NitroUI CLI finds the package through its `nitro.json`, generates its bindin
 
 | Package             | Range     |
 | ------------------- | --------- |
-| `nitro-ui-renderer` | `>=0.3.0` |
+| `nitro-ui-core`     | `>=0.7.0` |
+| `nitro-ui-renderer` | `>=0.7.0` |
 | `react`             | `>=19`    |
 
 ## `nitro-core` version
 
-The package depends on `nitro-core` `1.0.0-alpha.nightly.137.gd4793c40b8b8` exactly, the version NitroUI 0.3.0 through 0.6.1 pin. The NitroUI CLI requires every module to resolve the same `nitro-core` as the SDK, so use a NitroUI release that pins this version.
+The package depends on `nitro-core` `1.0.0-alpha.nightly.137.gd4793c40b8b8` exactly, the version NitroUI 0.7.0 pins. It needs NitroUI 0.7.0 or later. The NitroUI CLI requires every module to resolve the same `nitro-core` as the SDK, so use a NitroUI release that pins this version.
 
 ## Upgrade from 0.1.0
 
