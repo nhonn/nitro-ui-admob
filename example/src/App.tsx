@@ -70,6 +70,7 @@ export function App() {
         ad.onAdClicked = () => setStatus('Native ad clicked.')
         loaded = ad
         setNativeAd(ad)
+        return
       },
       (error: unknown) => setStatus(errorMessage(error)),
     )
@@ -116,6 +117,7 @@ export function App() {
         ad.onUserEarnedReward = onRewarded
         ad.onAdFailedToShow = (error) => setStatus(error.message)
         ad.show()
+        return
       },
       (error: unknown) => setStatus(errorMessage(error)),
     )
