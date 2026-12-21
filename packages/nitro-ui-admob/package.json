@@ -3,6 +3,7 @@
   "version": "0.2.1",
   "description": "Google Mobile Ads (AdMob) for NitroUI apps on iOS and Android: banner, native, interstitial, rewarded, rewarded interstitial and app open ads.",
   "type": "module",
+  "sideEffects": false,
   "module": "./src/index.ts",
   "types": "./src/index.ts",
   "exports": {
