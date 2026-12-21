@@ -2,7 +2,6 @@ node_modules/
 .nitro/
 .DS_Store
 *.tsbuildinfo
-src/env.ts
 **/xcuserdata/
 android/.gradle/
 android/.kotlin/

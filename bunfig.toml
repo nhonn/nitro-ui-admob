@@ -5,7 +5,7 @@ singleQuote = true
 
 [lint]
 denyWarnings = true
-ignorePatterns = ["**/nitrogen/generated/**", "**/.nitro/**", "**/.build/**"]
+ignorePatterns = ["**/nitrogen/generated/**", "**/.nitro/**", "**/.build/**", "**/nitro-env.d.ts"]
 
 [lint.categories]
 correctness = "error"

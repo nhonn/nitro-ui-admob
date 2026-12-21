@@ -28,13 +28,13 @@ bun add nitro-ui-admob
 
 ## Requirements
 
-| Requirement         | Version                                                                       |
-| ------------------- | ----------------------------------------------------------------------------- |
-| `nitro-ui-renderer` | 0.3.0 or later (peer dependency)                                              |
-| `react`             | 19 or later (peer dependency)                                                 |
-| `nitro-core`        | `1.0.0-alpha.nightly.137.gd4793c40b8b8`, exactly                              |
-| iOS                 | 16 or later; Google Mobile Ads SDK 13.13.0 or later via Swift Package Manager |
-| Android             | GMA Next-Gen SDK (`ads-mobile-sdk`) 1.7.0                                     |
+| Requirement                          | Version                                                                       |
+| ------------------------------------ | ----------------------------------------------------------------------------- |
+| `nitro-ui-core`, `nitro-ui-renderer` | 0.7.0 or later (peer dependencies)                                            |
+| `react`                              | 19 or later (peer dependency)                                                 |
+| `nitro-core`                         | `1.0.0-alpha.nightly.137.gd4793c40b8b8`, exactly                              |
+| iOS                                  | 16 or later; Google Mobile Ads SDK 13.13.0 or later via Swift Package Manager |
+| Android                              | GMA Next-Gen SDK (`ads-mobile-sdk`) 1.7.0                                     |
 
 Consent (UMP) and the App Tracking Transparency prompt are not part of this package. Gather consent with a separate package first, then pass the outcome to [`Admob.setRequestConfiguration`](./api/admob.md#setrequestconfiguration) and load ads.
 

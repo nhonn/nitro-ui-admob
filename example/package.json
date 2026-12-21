@@ -3,12 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "env": "bun scripts/env.ts",
-    "postinstall": "bun scripts/env.ts && nitro-ui prepare",
-    "start": "bun scripts/env.ts && nitro-ui start",
+    "postinstall": "nitro-ui prepare",
+    "start": "nitro-ui start",
     "ios": "nitro-ui ios",
     "android": "nitro-ui android",
-    "typecheck": "bun scripts/env.ts && tsc --noEmit"
+    "typecheck": "bun check"
   },
   "dependencies": {
     "nitro-ui-admob": "workspace:*",

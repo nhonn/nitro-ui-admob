@@ -1,25 +1,7 @@
-import groovy.json.JsonSlurper
-import java.util.Properties
-
 plugins {
   id("com.android.application")
   id("org.jetbrains.kotlin.android")
   id("com.margelo.nitroui")
-}
-
-// Values in example/.env override these defaults (Google's sample AdMob app ID).
-val env = Properties().apply {
-  val file = rootProject.file("../.env")
-  if (file.exists()) file.reader().use(::load)
-}
-
-// Compiles the .env ad unit IDs into the JS bundle before :runtime bundles it; see example/scripts/env.ts.
-val nitroConfig = JsonSlurper().parse(file("${extra["nitroUIConfigDirectory"]}/packages.json")) as Map<*, *>
-val generateEnv = tasks.register<Exec>("generateEnv") {
-  commandLine(nitroConfig["bun"], rootProject.file("../scripts/env.ts"))
-}
-project(":runtime").tasks.matching { it.name.startsWith("bundle") && it.name.endsWith("JavaScript") }.configureEach {
-  dependsOn(generateEnv)
 }
 
 android {
@@ -32,7 +14,8 @@ android {
     targetSdk = 36
     versionCode = 1
     versionName = "1.0"
-    manifestPlaceholders["admobAppId"] = env.getProperty("ADMOB_ANDROID_APP_ID", "ca-app-pub-3940256099942544~3347511713")
+    // Google's sample AdMob app ID; NITRO_PUBLIC_ADMOB_ANDROID_APP_ID in example/.env overrides it per variant.
+    manifestPlaceholders["NITRO_PUBLIC_ADMOB_ANDROID_APP_ID"] = "ca-app-pub-3940256099942544~3347511713"
   }
   signingConfigs {
     getByName("debug") {

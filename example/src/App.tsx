@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import {
   AdPreloader,
   Admob,
+  adUnitId,
   BannerAd,
   InterstitialAd,
   NativeAd,
@@ -18,7 +19,6 @@ import {
   useSafeAreaInsets,
 } from 'nitro-ui-renderer'
 
-import { adUnitId } from './adUnits'
 import { Button } from './Button'
 import { NativeAdCard } from './NativeAdCard'
 

@@ -162,7 +162,6 @@
 			shellPath = /bin/sh;
 			shellScript = (
 				"set -e",
-				"\"$NITRO_BUN_BINARY\" \"$NITRO_PROJECT_ROOT/scripts/env.ts\"",
 				"\"$NITRO_BUN_BINARY\" \"$NITRO_CLI_PATH\" bundle --root \"$NITRO_PROJECT_ROOT\" --xcode",
 				"",
 			);

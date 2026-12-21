@@ -34,11 +34,13 @@
     "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8"
   },
   "peerDependencies": {
-    "nitro-ui-renderer": ">=0.3.0",
+    "nitro-ui-core": ">=0.7.0",
+    "nitro-ui-renderer": ">=0.7.0",
     "react": ">=19"
   },
   "devDependencies": {
     "@types/react": "19.3.4",
+    "nitro-ui-core": "0.7.0",
     "nitro-ui-renderer": "0.7.0",
     "nitrogen": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
     "react": "19.3.0"

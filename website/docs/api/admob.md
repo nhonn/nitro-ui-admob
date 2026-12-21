@@ -47,6 +47,16 @@ static testAdUnitId(format: AdmobFormat): string
 
 Google's sample ad unit ID for `format` on the current platform. It always serves test ads. `format` is `'banner' | 'interstitial' | 'rewarded' | 'rewardedInterstitial' | 'appOpen' | 'native'`. The IDs are listed in [platform differences](../guides/platform-differences.md#googles-sample-ad-units).
 
+## adUnitId
+
+```ts
+import { adUnitId } from 'nitro-ui-admob'
+
+function adUnitId(format: AdmobFormat): string
+```
+
+The ad unit ID for `format` on the current platform from the app's `.env` files: `NITRO_PUBLIC_ADMOB_IOS_<FORMAT>_ID` or `NITRO_PUBLIC_ADMOB_ANDROID_<FORMAT>_ID`, where `<FORMAT>` is `BANNER`, `INTERSTITIAL`, `REWARDED`, `REWARDED_INTERSTITIAL`, `APP_OPEN` or `NATIVE`. Without the key it returns [`testAdUnitId(format)`](#testadunitid) in development builds and throws `Set <KEY> in the app's .env file.` in production builds. A standalone export, not a static on `Admob`.
+
 ## isShowingFullScreenAd
 
 ```ts

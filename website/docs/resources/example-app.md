@@ -36,12 +36,12 @@ bun run android --device <adb-serial>
 
 Copy `example/.env.example` to `example/.env` and replace the values. The defaults are Google's sample IDs.
 
-| Variables                                  | Used for                                                      |
-| ------------------------------------------ | ------------------------------------------------------------- |
-| `ADMOB_IOS_APP_ID`, `ADMOB_ANDROID_APP_ID` | The native app IDs in `Info.plist` and `AndroidManifest.xml`. |
-| `ADMOB_IOS_*_ID`, `ADMOB_ANDROID_*_ID`     | Ad unit IDs per format, compiled into the JS bundle.          |
+| Variables                                                            | Used for                                                      |
+| -------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `NITRO_PUBLIC_ADMOB_IOS_APP_ID`, `NITRO_PUBLIC_ADMOB_ANDROID_APP_ID` | The native app IDs in `Info.plist` and `AndroidManifest.xml`. |
+| `NITRO_PUBLIC_ADMOB_IOS_*_ID`, `NITRO_PUBLIC_ADMOB_ANDROID_*_ID`     | Ad unit IDs per format, inlined into the JS bundle.           |
 
-Write plain `KEY=value` lines without quotes: Xcode reads the file as an xcconfig. `scripts/env.ts` writes `src/env.ts` from `.env` before every bundle; a variable set in the shell wins over `.env`, and a format without an ID falls back to `Admob.testAdUnitId`.
+NitroUI loads `NITRO_PUBLIC_*` keys from `.env`, `.env.local` and `.env.<mode>` files into the JS bundle, the iOS build settings and the Android manifest placeholders; see [environment variables](https://www.npmjs.com/package/nitro-ui-cli). Values come only from these files, not from the shell. The app reads ad unit IDs with [`adUnitId(format)`](../api/admob.md#adunitid): a format without one uses `Admob.testAdUnitId` in Debug builds and throws in Release builds. A missing app ID falls back to Google's sample app ID.
 
 ## Harness tests
 

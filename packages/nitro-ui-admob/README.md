@@ -11,7 +11,7 @@ bun run nitro-ui prepare
 
 The NitroUI CLI finds the package through its `nitro.json`, generates its bindings with the app's Nitrogen, links its Swift package into the iOS build and its Kotlin sources and Gradle dependencies into the Android runtime library.
 
-The package depends on `nitro-core` `1.0.0-alpha.nightly.137.gd4793c40b8b8` exactly, the version NitroUI 0.3.0 through 0.6.1 pin. The NitroUI CLI requires every module to resolve the same `nitro-core` as the SDK, so use a NitroUI release that pins this version. Upgrading from 0.1.0: remove the `nitro-core` and `nitrogen` `overrides` it required.
+The package depends on `nitro-core` `1.0.0-alpha.nightly.137.gd4793c40b8b8` exactly, the version NitroUI 0.7.0 pins. It needs NitroUI 0.7.0 or later, which also inlines the `.env` values `adUnitId` reads. The NitroUI CLI requires every module to resolve the same `nitro-core` as the SDK, so use a NitroUI release that pins this version. Upgrading from 0.1.0: remove the `nitro-core` and `nitrogen` `overrides` it required.
 
 ## Setup
 
@@ -29,6 +29,10 @@ Android, `AndroidManifest.xml`, inside `<application>`:
 ```xml
 <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-xxxxxxxxxxxxxxxx~yyyyyyyyyy" />
 ```
+
+Both can come from `.env`: NitroUI adds `NITRO_PUBLIC_*` keys to the build settings and manifest placeholders, so write `$(NITRO_PUBLIC_ADMOB_IOS_APP_ID)` and `${NITRO_PUBLIC_ADMOB_ANDROID_APP_ID}` instead of the ID.
+
+Ad unit IDs can live in `.env` as `NITRO_PUBLIC_ADMOB_<IOS|ANDROID>_<FORMAT>_ID` (`BANNER`, `INTERSTITIAL`, `REWARDED`, `REWARDED_INTERSTITIAL`, `APP_OPEN`, `NATIVE`); read them with `adUnitId('banner')`.
 
 On Android this package adds `androidx.lifecycle:lifecycle-process` (for app open ads) and, because the Next-Gen SDK depends on Cronet `500.1.0`, replaces NitroUI's `org.chromium.net:cronet-embedded` with it.
 
@@ -115,6 +119,7 @@ nativeAd.destroy()
 | `Admob.setRequestConfiguration(configuration)`                                                      | Replaces the settings of every later request: `testDeviceIds`, `maxAdContentRating` (`general`, `parentalGuidance`, `teen`, `matureAudience`), `ageRestrictedTreatment` (`unspecified`, `child`, `teen`), `personalization` (`default`, `enabled`, `disabled` for non-personalized ads). Works before and after `initialize`.   |
 | `Admob.initialize()`                                                                                | Starts the SDK once; later calls return the first result. Optional: loading an ad starts it too. Rejects without an app ID.                                                                                                                                                                                                     |
 | `Admob.testAdUnitId(format)`                                                                        | Google's sample ad unit for `banner`, `interstitial`, `rewarded`, `rewardedInterstitial`, `appOpen` or `native` on the current platform.                                                                                                                                                                                        |
+| `adUnitId(format)`                                                                                  | The ad unit for `format` from `NITRO_PUBLIC_ADMOB_<IOS\|ANDROID>_<FORMAT>_ID` in `.env`. Without it: `testAdUnitId(format)` in development, a throw in production.                                                                                                                                                              |
 | `Admob.isShowingFullScreenAd`, `Admob.addOnAppForegroundListener(listener)`                         | Whether a full-screen ad is on screen; a listener for each return from the background.                                                                                                                                                                                                                                          |
 | `InterstitialAd`, `RewardedAd`, `RewardedInterstitialAd`, `AppOpenAd` `.load(id, options?)`         | Loads a full-screen ad. `options`: `keywords`, `contentUrl`, `neighboringContentUrls`. Rejects with `"<code>: <message>"`.                                                                                                                                                                                                      |
 | `ad.expiresAt`, `ad.show()`                                                                         | Ads expire one hour after loading (app open ads: four hours). `show()` presents the ad once; it throws when called again or after `expiresAt`.                                                                                                                                                                                  |
