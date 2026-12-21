@@ -4,6 +4,17 @@ All notable changes to `nitro-ui-admob` are documented here. The format follows 
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-21
+
+### Added
+
+- `adUnitId(format)`: reads the ad unit ID from `NITRO_PUBLIC_ADMOB_<IOS|ANDROID>_<FORMAT>_ID` in the app's `.env` files. Without one it returns `Admob.testAdUnitId(format)` in development and throws in production.
+- `"sideEffects": false`, so bundlers can tree-shake unused exports.
+
+### Changed
+
+- Requires NitroUI 0.7.0 or later: the `nitro-ui-renderer` peer dependency is now `>=0.7.0` (was `>=0.3.0`), and `nitro-ui-core` `>=0.7.0` is a new peer dependency.
+
 ## [0.2.1] - 2026-12-18
 
 ### Changed
@@ -31,7 +42,8 @@ All notable changes to `nitro-ui-admob` are documented here. The format follows 
 - Ad expiry (`expiresAt`), `AdPreloader` and `startAppOpenAds`.
 - `onAdPaid` revenue events and server-side verification options for rewarded ads.
 
-[Unreleased]: https://github.com/nhonn/nitro-ui-admob/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/nhonn/nitro-ui-admob/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/nhonn/nitro-ui-admob/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/nhonn/nitro-ui-admob/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/nhonn/nitro-ui-admob/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/nhonn/nitro-ui-admob/releases/tag/v0.1.0

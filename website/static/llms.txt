@@ -7,6 +7,7 @@
 - The AdMob app ID comes from `Info.plist` (`GADApplicationIdentifier`) and `AndroidManifest.xml`; JavaScript never passes it.
 - Consent (UMP) and App Tracking Transparency are not included: gather consent with a separate package, then call `Admob.setRequestConfiguration`.
 - `Admob.testAdUnitId(format)` returns Google's sample ad unit for each format.
+- `adUnitId(format)` reads the ad unit from `NITRO_PUBLIC_ADMOB_<IOS|ANDROID>_<FORMAT>_ID` in the app's `.env` files; without it, it returns the sample ad unit in development and throws in production.
 
 ## Overview
 

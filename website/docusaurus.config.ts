@@ -74,9 +74,9 @@ const config: Config = {
       respectPrefersColorScheme: false,
     },
     announcementBar: {
-      id: 'release-0-2-0',
+      id: 'release-0-3-0',
       content:
-        'nitro-ui-admob 0.2.0 is out with native ads. <a href="/docs/resources/changelog">Read the changelog</a>',
+        'nitro-ui-admob 0.3.0 is out with ad unit IDs from .env. <a href="/docs/resources/changelog">Read the changelog</a>',
       isCloseable: true,
     },
     navbar: {
