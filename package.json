@@ -1,15 +1,15 @@
 {
   "name": "nitro-ui-admob",
-  "packageManager": "bun@1.4.4",
+  "packageManager": "bun@1.5.0",
   "engines": {
-    "bun": ">=1.4.4"
+    "bun": ">=1.5.0"
   },
   "workspaces": [
     "packages/*",
     "example"
   ],
   "scripts": {
-    "postinstall": "bun run specs",
+    "postinstall": "git config core.hooksPath .githooks || true; bun run specs",
     "specs": "bun run --cwd packages/nitro-ui-admob specs",
     "typecheck": "bun run --cwd packages/nitro-ui-admob typecheck && bun run --cwd example typecheck",
     "test": "cd packages/nitro-ui-admob && bun test --pass-with-no-tests",
